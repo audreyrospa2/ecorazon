@@ -2,6 +2,14 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+
+// Free-to-use photos (Unsplash License, no attribution required).
+// Swap any of these for your own. Slides 3 and 4 have no photos yet, so they fall back to gradients.
+const u = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&q=70`;
+const photos = {
+  eco: [u('1686632800715-b705ba1b0eb6'), u('1650963715806-4de14c148583'), u('1654078054613-a56cfcabdb84')],
+  hk: [u('1758812819402-50a95ea5e638'), u('1554901106-54163e748979'), u('1490762021884-d751c8ff3b64')],
+};
 ---
 
 <Layout title="Projects - Ecorazón">
@@ -9,11 +17,71 @@ import Footer from '../components/Footer.astro';
 
   <main class="projects-page">
 
-    <section class="projects-hero">
-      <h1 class="projects-title">Projects</h1>
-      <p class="projects-sub">Four ideas, one lab. Slide through them.</p>
+    <!-- ─── HERO: four tubes (display only) ─── -->
+    <section class="tube-hero" aria-labelledby="projTitle">
+      <div class="tube-hero-head">
+        <h1 id="projTitle" class="projects-title">Projects</h1>
+        <p class="projects-sub">Four ideas, one lab. Hover a tube to add the colour.</p>
+      </div>
+
+      <ul class="tube-row">
+
+        <li class="tube" style="--c1:#95BD8D;--c2:#275D2F">
+          <svg class="tube-svg" viewBox="0 0 80 300" aria-hidden="true">
+            <defs><clipPath id="clip-eco"><path d="M10 6 V250 a30 30 0 0 0 60 0 V6 Z"/></clipPath></defs>
+            <g clip-path="url(#clip-eco)">
+              <g class="liq liq-back"><path class="wave" d="M0 6 Q10 0 20 6 T40 6 T60 6 T80 6 T100 6 T120 6 T140 6 T160 6 V320 H0 Z"/></g>
+              <g class="liq liq-front"><path class="wave" d="M0 6 Q10 0 20 6 T40 6 T60 6 T80 6 T100 6 T120 6 T140 6 T160 6 V320 H0 Z"/></g>
+            </g>
+            <path class="glass" d="M4 6 H10 V250 a30 30 0 0 0 60 0 V6 H76"/>
+          </svg>
+          <p class="tube-name">Ecorazón</p>
+          <p class="tube-idea">Custom corporate gifts for brands that care</p>
+        </li>
+
+        <li class="tube" style="--c1:#9db9c9;--c2:#3f6b8a">
+          <svg class="tube-svg" viewBox="0 0 80 300" aria-hidden="true">
+            <defs><clipPath id="clip-hk"><path d="M10 6 V250 a30 30 0 0 0 60 0 V6 Z"/></clipPath></defs>
+            <g clip-path="url(#clip-hk)">
+              <g class="liq liq-back"><path class="wave" d="M0 6 Q10 0 20 6 T40 6 T60 6 T80 6 T100 6 T120 6 T140 6 T160 6 V320 H0 Z"/></g>
+              <g class="liq liq-front"><path class="wave" d="M0 6 Q10 0 20 6 T40 6 T60 6 T80 6 T100 6 T120 6 T140 6 T160 6 V320 H0 Z"/></g>
+            </g>
+            <path class="glass" d="M4 6 H10 V250 a30 30 0 0 0 60 0 V6 H76"/>
+          </svg>
+          <p class="tube-name">HKArtWalk</p>
+          <p class="tube-idea">Hong Kong Cultural Walking Experiences</p>
+        </li>
+
+        <li class="tube" style="--c1:#e6b3c4;--c2:#a1567a">
+          <svg class="tube-svg" viewBox="0 0 80 300" aria-hidden="true">
+            <defs><clipPath id="clip-artopia"><path d="M10 6 V250 a30 30 0 0 0 60 0 V6 Z"/></clipPath></defs>
+            <g clip-path="url(#clip-artopia)">
+              <g class="liq liq-back"><path class="wave" d="M0 6 Q10 0 20 6 T40 6 T60 6 T80 6 T100 6 T120 6 T140 6 T160 6 V320 H0 Z"/></g>
+              <g class="liq liq-front"><path class="wave" d="M0 6 Q10 0 20 6 T40 6 T60 6 T80 6 T100 6 T120 6 T140 6 T160 6 V320 H0 Z"/></g>
+            </g>
+            <path class="glass" d="M4 6 H10 V250 a30 30 0 0 0 60 0 V6 H76"/>
+          </svg>
+          <p class="tube-name">Peaceful Artopia</p>
+          <p class="tube-idea">Inclusive Art · Neurodivergent Artist Career Ecosystem</p>
+        </li>
+
+        <li class="tube" style="--c1:#f3d27a;--c2:#c8793a">
+          <svg class="tube-svg" viewBox="0 0 80 300" aria-hidden="true">
+            <defs><clipPath id="clip-neuro"><path d="M10 6 V250 a30 30 0 0 0 60 0 V6 Z"/></clipPath></defs>
+            <g clip-path="url(#clip-neuro)">
+              <g class="liq liq-back"><path class="wave" d="M0 6 Q10 0 20 6 T40 6 T60 6 T80 6 T100 6 T120 6 T140 6 T160 6 V320 H0 Z"/></g>
+              <g class="liq liq-front"><path class="wave" d="M0 6 Q10 0 20 6 T40 6 T60 6 T80 6 T100 6 T120 6 T140 6 T160 6 V320 H0 Z"/></g>
+            </g>
+            <path class="glass" d="M4 6 H10 V250 a30 30 0 0 0 60 0 V6 H76"/>
+          </svg>
+          <p class="tube-name">Neuroseed</p>
+          <p class="tube-idea">Neuroscience Education · Mental Health Promotion</p>
+        </li>
+
+      </ul>
     </section>
 
+    <!-- ─── SHOWCASE (horizontal drag slider) ─── -->
     <section class="showcase" id="showcase" aria-label="Ecorazón projects">
 
       <div class="showcase-viewport" tabindex="0">
@@ -28,9 +96,9 @@ import Footer from '../components/Footer.astro';
               <a class="btn" href="/services">See our services</a>
             </div>
             <div class="showcase-photos">
-              <div class="ph ph-1" style="--a:#95BD8D;--b:#275D2F"><span>Placeholder</span></div>
-              <div class="ph ph-2" style="--a:#cfe3c9;--b:#5f8f63"><span>Placeholder</span></div>
-              <div class="ph ph-3" style="--a:#e8d9c2;--b:#a98a5f"><span>Placeholder</span></div>
+              <div class="ph ph-1" style="--a:#95BD8D;--b:#275D2F"><img src={photos.eco[0]} alt="Open eco-friendly gift box" loading="lazy" /></div>
+              <div class="ph ph-2" style="--a:#cfe3c9;--b:#5f8f63"><img src={photos.eco[1]} alt="Person holding a gift box" loading="lazy" /></div>
+              <div class="ph ph-3" style="--a:#e8d9c2;--b:#a98a5f"><img src={photos.eco[2]} alt="Recyclable cardboard box" loading="lazy" /></div>
             </div>
           </article>
 
@@ -44,9 +112,9 @@ import Footer from '../components/Footer.astro';
               <a class="btn" href="https://hkartwalk.org" target="_blank" rel="noopener">Explore HKArtWalk ↗</a>
             </div>
             <div class="showcase-photos">
-              <div class="ph ph-1" style="--a:#9db9c9;--b:#5d7f94"><span>Placeholder</span></div>
-              <div class="ph ph-2" style="--a:#6b6a63;--b:#2a2a27"><span>Placeholder</span></div>
-              <div class="ph ph-3" style="--a:#f0b777;--b:#7a5a7e"><span>Placeholder</span></div>
+              <div class="ph ph-1" style="--a:#9db9c9;--b:#5d7f94"><img src={photos.hk[0]} alt="Hong Kong alley with a neon sign" loading="lazy" /></div>
+              <div class="ph ph-2" style="--a:#6b6a63;--b:#2a2a27"><img src={photos.hk[1]} alt="Crowd in a Hong Kong market" loading="lazy" /></div>
+              <div class="ph ph-3" style="--a:#f0b777;--b:#7a5a7e"><img src={photos.hk[2]} alt="People walking down a Hong Kong street" loading="lazy" /></div>
             </div>
           </article>
 
@@ -58,9 +126,10 @@ import Footer from '../components/Footer.astro';
               <p>Peaceful Artopia connects neurodivergent young artists with communities through exhibitions, cultural experiences and creative collaborations. Rooted in Cheung Chau and powered by the Neurodivergent Artist Career Ecosystem (NACE), it builds pathways towards recognition, commissions and sustainable creative livelihoods.</p>
             </div>
             <div class="showcase-photos">
-              <div class="ph ph-1" style="--a:#e6b3c4;--b:#a1567a"><span>Placeholder</span></div>
-              <div class="ph ph-2" style="--a:#c9d9a8;--b:#6e9a62"><span>Placeholder</span></div>
-              <div class="ph ph-3" style="--a:#a9c6d8;--b:#3f6b8a"><span>Placeholder</span></div>
+              <!-- TODO: add photos, e.g. <img src="/images/artopia-1.jpg" alt="..." /> -->
+              <div class="ph ph-1" style="--a:#e6b3c4;--b:#a1567a"><span>Photo coming soon</span></div>
+              <div class="ph ph-2" style="--a:#c9d9a8;--b:#6e9a62"><span>Photo coming soon</span></div>
+              <div class="ph ph-3" style="--a:#a9c6d8;--b:#3f6b8a"><span>Photo coming soon</span></div>
             </div>
           </article>
 
@@ -84,19 +153,20 @@ import Footer from '../components/Footer.astro';
               </div>
             </div>
             <div class="showcase-photos">
-              <div class="ph ph-1" style="--a:#f3d27a;--b:#c8793a"><span>Placeholder</span></div>
-              <div class="ph ph-2" style="--a:#b9a7e0;--b:#5a4a9a"><span>Placeholder</span></div>
-              <div class="ph ph-3" style="--a:#8fd0c0;--b:#2f7d73"><span>Placeholder</span></div>
+              <!-- TODO: add photos, e.g. <img src="/images/neuroseed-1.jpg" alt="..." /> -->
+              <div class="ph ph-1" style="--a:#f3d27a;--b:#c8793a"><span>Photo coming soon</span></div>
+              <div class="ph ph-2" style="--a:#b9a7e0;--b:#5a4a9a"><span>Photo coming soon</span></div>
+              <div class="ph ph-3" style="--a:#8fd0c0;--b:#2f7d73"><span>Photo coming soon</span></div>
             </div>
           </article>
 
         </div>
       </div>
 
-      <!-- pagination: small image thumbnails (swap background for real photos later) -->
+      <!-- pagination: small image thumbnails -->
       <nav class="showcase-thumbs" aria-label="Slide navigation">
-        <button class="showcase-thumb is-active" type="button" aria-label="Ecorazón" aria-current="true" style="--a:#95BD8D;--b:#275D2F"></button>
-        <button class="showcase-thumb" type="button" aria-label="01 HKArtWalk" style="--a:#9db9c9;--b:#5d7f94"></button>
+        <button class="showcase-thumb is-active" type="button" aria-label="Ecorazón" aria-current="true" style={`--a:#95BD8D;--b:#275D2F;background-image:url(${photos.eco[0]})`}></button>
+        <button class="showcase-thumb" type="button" aria-label="01 HKArtWalk" style={`--a:#9db9c9;--b:#5d7f94;background-image:url(${photos.hk[0]})`}></button>
         <button class="showcase-thumb" type="button" aria-label="02 Peaceful Artopia" style="--a:#e6b3c4;--b:#a1567a"></button>
         <button class="showcase-thumb" type="button" aria-label="03 Neuroseed" style="--a:#f3d27a;--b:#c8793a"></button>
       </nav>
@@ -110,12 +180,69 @@ import Footer from '../components/Footer.astro';
 <style is:global>
   .projects-page { padding-top: 72px; font-family: 'DM Sans', sans-serif; color: #000; }
 
-  .projects-hero { padding: 5rem clamp(2rem, 8vw, 7rem) 1rem; }
   .projects-title { font-weight: 700; font-size: clamp(2rem, 4vw, 3.5rem); margin: 0 0 .5rem; line-height: 1.1; }
   .projects-sub { margin: 0; opacity: .65; }
 
   .btn { display: inline-block; margin-top: 1.25rem; padding: .6rem 1.4rem; background: #95BD8D; color: #fff; font-weight: 600; text-decoration: none; transition: background .2s; }
   .btn:hover { background: #C08EA4; }
+
+  /* ─── HERO: TUBES ─── */
+  .tube-hero {
+    background: #faf8f4;
+    padding: 5rem clamp(1.5rem, 6vw, 6rem) 4rem;
+    text-align: center;
+  }
+  .tube-hero-head { margin-bottom: 3rem; }
+
+  .tube-row {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    max-width: 1000px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(1rem, 3vw, 3rem);
+  }
+
+  .tube { display: flex; flex-direction: column; align-items: center; }
+
+  /* the cursor becomes a dropper over the tube; the tip is the click point */
+  .tube:hover,
+  .tube.is-hover {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg transform='rotate(45 16 16)' stroke='%23222' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M12.5 8 C12.5 -1 19.5 -1 19.5 8 Z' fill='%2395BD8D'/%3E%3Crect x='11.5' y='8' width='9' height='3' fill='%23222'/%3E%3Cpath d='M12.5 11 H19.5 V23 L16.8 31 H15.2 L12.5 23 Z' fill='white'/%3E%3C/g%3E%3C/svg%3E") 5 27, pointer;
+  }
+
+  .tube-svg { width: clamp(64px, 11vw, 96px); height: auto; overflow: visible; }
+  .glass { fill: none; stroke: #8a8279; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* liquid: two stacked layers. Default = one flat gray; hover = two colours, filled higher */
+  .liq path { fill: #cfc9bf; transition: fill .7s ease; }
+  .liq { transition: transform 1s cubic-bezier(.22, 1, .36, 1); }
+  .liq-back  { transform: translateY(190px); }
+  .liq-front { transform: translateY(206px); }
+
+  .tube:hover .liq-back,  .tube.is-hover .liq-back  { transform: translateY(96px); }
+  .tube:hover .liq-front, .tube.is-hover .liq-front { transform: translateY(132px); }
+  .tube:hover .liq-back path,  .tube.is-hover .liq-back path  { fill: var(--c1); }
+  .tube:hover .liq-front path, .tube.is-hover .liq-front path { fill: var(--c2); }
+
+  /* gentle surface drift, only while hovered */
+  @keyframes drift { to { transform: translateX(-40px); } }
+  .tube:hover .wave, .tube.is-hover .wave { animation: drift 2.6s linear infinite; }
+  .liq-front .wave { animation-direction: reverse; }
+
+  .tube-name { margin: 1.25rem 0 .25rem; font-weight: 700; font-size: 1rem; opacity: .55; transition: opacity .3s; }
+  .tube-idea { margin: 0; font-size: .8rem; line-height: 1.5; max-width: 18ch; opacity: .45; transition: opacity .3s; }
+  .tube:hover .tube-name, .tube.is-hover .tube-name { opacity: 1; }
+  .tube:hover .tube-idea, .tube.is-hover .tube-idea { opacity: .7; }
+
+  @media (max-width: 600px) {
+    .tube-row { grid-template-columns: repeat(2, 1fr); row-gap: 2.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .liq, .liq path { transition: none; }
+    .tube:hover .wave, .tube.is-hover .wave { animation: none; }
+  }
 
   /* ─── SHOWCASE (horizontal drag slider) ─── */
   .showcase {
@@ -128,7 +255,7 @@ import Footer from '../components/Footer.astro';
   .showcase-viewport {
     overflow: hidden;
     cursor: grab;
-    touch-action: pan-y;      /* vertical page scroll still works on touch */
+    touch-action: pan-y;
     outline: none;
     user-select: none;
   }
@@ -216,6 +343,21 @@ import Footer from '../components/Footer.astro';
     .showcase-photos { order: -1; aspect-ratio: 1.4 / 1; }
   }
 </style>
+
+<script>
+  /* Tubes: on touch screens there is no hover, so a tap toggles the coloured state. */
+  document.addEventListener('DOMContentLoaded', () => {
+    const tubes = Array.from(document.querySelectorAll<HTMLElement>('.tube'));
+    tubes.forEach(t => {
+      t.addEventListener('pointerdown', (e: PointerEvent) => {
+        if (e.pointerType === 'mouse') return;
+        const on = !t.classList.contains('is-hover');
+        tubes.forEach(o => o.classList.remove('is-hover'));
+        if (on) t.classList.add('is-hover');
+      });
+    });
+  });
+</script>
 
 <script>
   document.addEventListener('DOMContentLoaded', () => {
