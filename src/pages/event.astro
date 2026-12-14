@@ -26,7 +26,7 @@ const photos = {
 
       <ul class="tube-row">
 
-        <li class="tube" style="--c1:#95BD8D;--c2:#275D2F">
+        <li class="tube" data-slide="0" style="--c1:#95BD8D;--c2:#275D2F">
           <svg class="tube-svg" viewBox="0 0 80 300" aria-hidden="true">
             <defs><clipPath id="clip-eco"><path d="M10 6 V250 a30 30 0 0 0 60 0 V6 Z"/></clipPath></defs>
             <g clip-path="url(#clip-eco)">
@@ -39,7 +39,7 @@ const photos = {
           <p class="tube-idea">Custom corporate gifts for brands that care</p>
         </li>
 
-        <li class="tube" style="--c1:#9db9c9;--c2:#3f6b8a">
+        <li class="tube" data-slide="1" style="--c1:#9db9c9;--c2:#3f6b8a">
           <svg class="tube-svg" viewBox="0 0 80 300" aria-hidden="true">
             <defs><clipPath id="clip-hk"><path d="M10 6 V250 a30 30 0 0 0 60 0 V6 Z"/></clipPath></defs>
             <g clip-path="url(#clip-hk)">
@@ -52,7 +52,7 @@ const photos = {
           <p class="tube-idea">Hong Kong Cultural Walking Experiences</p>
         </li>
 
-        <li class="tube" style="--c1:#e6b3c4;--c2:#a1567a">
+        <li class="tube" data-slide="2" style="--c1:#e6b3c4;--c2:#a1567a">
           <svg class="tube-svg" viewBox="0 0 80 300" aria-hidden="true">
             <defs><clipPath id="clip-artopia"><path d="M10 6 V250 a30 30 0 0 0 60 0 V6 Z"/></clipPath></defs>
             <g clip-path="url(#clip-artopia)">
@@ -65,7 +65,7 @@ const photos = {
           <p class="tube-idea">Inclusive Art · Neurodivergent Artist Career Ecosystem</p>
         </li>
 
-        <li class="tube" style="--c1:#f3d27a;--c2:#c8793a">
+        <li class="tube" data-slide="3" style="--c1:#f3d27a;--c2:#c8793a">
           <svg class="tube-svg" viewBox="0 0 80 300" aria-hidden="true">
             <defs><clipPath id="clip-neuro"><path d="M10 6 V250 a30 30 0 0 0 60 0 V6 Z"/></clipPath></defs>
             <g clip-path="url(#clip-neuro)">
@@ -250,6 +250,7 @@ const photos = {
     padding: 4rem 0 3.5rem;
     overflow: hidden;
     --slide-w: min(1100px, 82vw);
+    scroll-margin-top: 72px;
   }
 
   .showcase-viewport {
@@ -345,15 +346,37 @@ const photos = {
 </style>
 
 <script>
-  /* Tubes: on touch screens there is no hover, so a tap toggles the coloured state. */
+  /* Tubes: tap toggles colour on touch; click/Enter/Space jumps to the matching slide. */
   document.addEventListener('DOMContentLoaded', () => {
     const tubes = Array.from(document.querySelectorAll<HTMLElement>('.tube'));
+    const showcase = document.getElementById('showcase');
+
+    const jump = (t: HTMLElement) => {
+      const i = Number(t.dataset.slide);
+      if (Number.isNaN(i)) return;
+      document.dispatchEvent(new CustomEvent('showcase:go', { detail: { index: i } }));
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      showcase?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    };
+
     tubes.forEach(t => {
+      // make them keyboard-accessible
+      t.setAttribute('role', 'button');
+      t.setAttribute('tabindex', '0');
+      t.setAttribute('aria-label', `Go to ${t.querySelector('.tube-name')?.textContent ?? 'project'}`);
+
       t.addEventListener('pointerdown', (e: PointerEvent) => {
         if (e.pointerType === 'mouse') return;
-        const on = !t.classList.contains('is-hover');
         tubes.forEach(o => o.classList.remove('is-hover'));
-        if (on) t.classList.add('is-hover');
+        t.classList.add('is-hover'); // show the colour on touch, then jump on click
+      });
+
+      t.addEventListener('click', () => jump(t));
+      t.addEventListener('keydown', (e: KeyboardEvent) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          jump(t);
+        }
       });
     });
   });
@@ -394,6 +417,11 @@ const photos = {
     }
 
     thumbs.forEach((t, n) => t.addEventListener('click', () => go(n)));
+
+    // jump requests from the tubes above
+    document.addEventListener('showcase:go', (e) => {
+      go((e as CustomEvent).detail.index);
+    });
 
     // ── drag / swipe ──
     viewport.addEventListener('pointerdown', (e: PointerEvent) => {
